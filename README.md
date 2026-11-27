@@ -10,8 +10,7 @@ Inspect `*.rego`, `trivy.yaml`, `.trivyignore` and `conftest.toml` in VS Code wi
 - `trivy.yaml` and `trivy.yml` scanner configs (`severity`, `exit-code`, `ignore-unfixed`, `scanners`, `skip-dirs`, `skip-files`, `offline-scan`, `timeout`).
 - `.trivyignore`, `.trivyignore.yaml` and `.trivyignore.yml` vulnerability and misconfiguration suppressions (CVE IDs, AVD IDs, `exp:` dates, and rationale comments).
 - `conftest.toml` policy test runner configs (`policy`, `namespaces`, `combine`, `fail-on-warn`, `suppress-exceptions`, `output`).
-- Any matching file via the Command Palette or Explorer context menu (Open in OPA Rego & Trivy Policy View).
-- Nothing to install, no OPA or Trivy binary invoked, no cloud or network calls.
+- Any matching file via the Command Palette or Explorer context menu; nothing to install, no OPA or Trivy binary invoked, and no cloud or network calls.
 
 ## The free part
 
