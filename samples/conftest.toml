@@ -1,0 +1,7 @@
+# Sample Conftest configuration
+policy = "policy"
+namespaces = ["k8s.admission"]
+combine = true
+fail-on-warn = true
+suppress-exceptions = false
+output = "table"

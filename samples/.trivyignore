@@ -1,0 +1,4 @@
+# Sample Trivy suppression list with expiry dates
+# Temporary waiver while waiting on upstream base image rebuild
+CVE-2026-10421 exp:2027-06-30 # Mitigated by WAF rule SEC-44
+AVD-DS-0002 exp:2027-03-15 # Distroless nonroot user configured in base image

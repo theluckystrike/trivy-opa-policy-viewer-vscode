@@ -1,0 +1,329 @@
+{
+  "name": "zovo-trivy-opa-policy-viewer",
+  "displayName": "OPA Rego & Trivy Policy View",
+  "description": "Inspect *.rego, trivy.yaml, .trivyignore and conftest.toml offline in VS Code: package and allow-deny rule breakdown, suppressed CVE expiry and severity audit, and compliance summary.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/trivy-opa-policy-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/trivy-opa-policy-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/trivy-opa-policy-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "opa",
+    "rego",
+    "trivy",
+    "trivyignore",
+    "conftest",
+    "devsecops",
+    "policy",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-opaview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-opaview.viewer",
+        "displayName": "OPA Rego & Trivy Policy View",
+        "selector": [
+          {
+            "filenamePattern": "*.rego"
+          },
+          {
+            "filenamePattern": "trivy.yaml"
+          },
+          {
+            "filenamePattern": "trivy.yml"
+          },
+          {
+            "filenamePattern": ".trivyignore"
+          },
+          {
+            "filenamePattern": ".trivyignore.yaml"
+          },
+          {
+            "filenamePattern": ".trivyignore.yml"
+          },
+          {
+            "filenamePattern": "conftest.toml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOpaview.openWith",
+        "title": "Open in OPA Rego & Trivy Policy View",
+        "category": "OPA Rego & Trivy Policy View",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoOpaview.openSample",
+        "title": "Open the Sample OPA Rego Policy",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.openWalkthrough",
+        "title": "Get Started",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.auditPolicyConfig",
+        "title": "Audit OPA Rego & Trivy policy security (Pro, 1 free try)",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.diffPolicyConfigs",
+        "title": "Compare two OPA Rego or Trivy policies (Pro, 1 free try)",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.exportPolicyInventory",
+        "title": "Export OPA Rego & Trivy policy inventory (Pro, 1 free try)",
+        "category": "OPA Rego & Trivy Policy View"
+      },
+      {
+        "command": "zovoOpaview.zovoPro.auditPolicyConfig",
+        "title": "Zovo Pro: Audit OPA Rego & Trivy policy security"
+      },
+      {
+        "command": "zovoOpaview.zovoPro.diffPolicyConfigs",
+        "title": "Zovo Pro: Compare two OPA Rego or Trivy policies"
+      },
+      {
+        "command": "zovoOpaview.zovoPro.exportPolicyInventory",
+        "title": "Zovo Pro: Export OPA Rego & Trivy policy inventory"
+      },
+      {
+        "command": "zovoOpaview.zovoTitle.auditPolicyConfig",
+        "title": "Zovo Pro: Audit OPA Rego & Trivy policy security"
+      },
+      {
+        "command": "zovoOpaview.zovoTitle.diffPolicyConfigs",
+        "title": "Zovo Pro: Compare two OPA Rego or Trivy policies"
+      },
+      {
+        "command": "zovoOpaview.zovoTitle.exportPolicyInventory",
+        "title": "Zovo Pro: Export OPA Rego & Trivy policy inventory"
+      },
+      {
+        "command": "zovoOpaview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOpaview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoOpaview.zovoTitle.auditPolicyConfig",
+          "when": "activeCustomEditorId == 'zovo-opaview.viewer' && config.zovoOpaview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOpaview.zovoTitle.diffPolicyConfigs",
+          "when": "activeCustomEditorId == 'zovo-opaview.viewer' && config.zovoOpaview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOpaview.zovoTitle.exportPolicyInventory",
+          "when": "activeCustomEditorId == 'zovo-opaview.viewer' && config.zovoOpaview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoOpaview.openWith",
+          "when": "resourceFilename =~ /^(.+\\.rego|trivy\\.ya?ml|\\.trivyignore(\\.ya?ml)?|conftest\\.toml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.auditPolicyConfig",
+          "when": "resourceFilename =~ /^(.+\\.rego|trivy\\.ya?ml|\\.trivyignore(\\.ya?ml)?|conftest\\.toml)$/i && !explorerResourceIsFolder && config.zovoOpaview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.diffPolicyConfigs",
+          "when": "resourceFilename =~ /^(.+\\.rego|trivy\\.ya?ml|\\.trivyignore(\\.ya?ml)?|conftest\\.toml)$/i && !explorerResourceIsFolder && config.zovoOpaview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.exportPolicyInventory",
+          "when": "resourceFilename =~ /^(.+\\.rego|trivy\\.ya?ml|\\.trivyignore(\\.ya?ml)?|conftest\\.toml)$/i && !explorerResourceIsFolder && config.zovoOpaview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoOpaview.auditPolicyConfig",
+          "when": "config.zovoOpaview.showProTools"
+        },
+        {
+          "command": "zovoOpaview.diffPolicyConfigs",
+          "when": "config.zovoOpaview.showProTools"
+        },
+        {
+          "command": "zovoOpaview.exportPolicyInventory",
+          "when": "config.zovoOpaview.showProTools"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.auditPolicyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.diffPolicyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoOpaview.zovoPro.exportPolicyInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoOpaview.zovoTitle.auditPolicyConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoOpaview.zovoTitle.diffPolicyConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoOpaview.zovoTitle.exportPolicyInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OPA Rego & Trivy Policy View",
+      "properties": {
+        "zovoOpaview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "OPA Rego, Trivy and Conftest policy files up to this size open in OPA Rego & Trivy Policy View."
+        },
+        "zovoOpaview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed rules, suppressions and settings shown on one page."
+        },
+        "zovoOpaview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (policy audit, policy diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOpaview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 policy files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOpaview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.opaview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOpaview.start",
+        "title": "Get started with OPA Rego & Trivy Policy View",
+        "description": "Inspect *.rego, trivy.yaml, .trivyignore and conftest.toml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an OPA Rego, Trivy or Conftest policy",
+            "description": "Click any *.rego, trivy.yaml, .trivyignore or conftest.toml file in the Explorer, or run Open in OPA Rego & Trivy Policy View.\n[Open the sample OPA Rego policy](command:zovoOpaview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An OPA Rego policy open in the viewer showing package and allow-deny rules, Trivy suppression audit, and compliance findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoOpaview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
